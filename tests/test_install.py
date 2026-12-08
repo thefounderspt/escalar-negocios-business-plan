@@ -133,7 +133,7 @@ class Package(unittest.TestCase):
 
     def test_one_prompt_install_points_at_setup(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("https://github.com/jpmachado1189/escalar-negocios-business-plan", readme)
+        self.assertIn("https://github.com/thefounderspt/escalar-negocios-business-plan", readme)
         self.assertIn("Lê o SETUP.md", readme)
         setup = (ROOT / "SETUP.md").read_text(encoding="utf-8")
         self.assertIn("python scripts/install.py --dest", setup)
