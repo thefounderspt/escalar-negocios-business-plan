@@ -1,0 +1,4 @@
+interface:
+  display_name: "Business Plan 2027 · Escalar Negócios"
+  short_description: "Constrói o teu Business Plan 2027 em nove blocos, com modelo financeiro e plano de 90 dias."
+  default_prompt: "COMEÇAR"

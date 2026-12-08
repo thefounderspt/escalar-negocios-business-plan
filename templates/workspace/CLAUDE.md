@@ -1,0 +1,1 @@
+Lê `AGENTS.md` nesta pasta. Depois lê explicitamente `.agents/skills/escalar-business-plan/SKILL.md` e `REGISTO.md`, mesmo que a skill ainda não apareça no seletor. Retoma o bloco atual e segue a sessão Business Plan 2027 do Escalar Negócios.

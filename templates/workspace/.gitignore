@@ -1,0 +1,9 @@
+# Registos privados do empresário; o pacote não inicializa Git.
+REGISTO.md
+dados/
+entregaveis/
+.venv/
+.env
+.env.*
+__pycache__/
+*.pyc
