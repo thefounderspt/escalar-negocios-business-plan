@@ -38,6 +38,10 @@ class Install(unittest.TestCase):
         self.assertFalse((self.destination / ".git").exists())
         marker = json.loads((self.destination / installer.MARKER).read_text(encoding="utf-8"))
         self.assertEqual(marker, {"package": installer.PACKAGE_ID, "version": installer.VERSION})
+        # The ignore file keeps the mentee's record private and is installed under its real name.
+        self.assertEqual((self.destination / ".gitignore").read_bytes(),
+                         (ROOT / "templates/workspace/gitignore").read_bytes())
+        self.assertFalse((self.destination / "gitignore").exists())
 
     def test_source_workbooks_are_copied_byte_for_byte(self):
         installer.install(self.destination)

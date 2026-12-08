@@ -17,7 +17,7 @@ REQUIRED = (
     "README.md", "SETUP.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "requirements.txt",
     "docs/FIDELITY.md", "docs/VALIDATION.md", "scripts/install.py",
     "templates/claude-skill.md", "templates/workspace/AGENTS.md", "templates/workspace/CLAUDE.md",
-    "templates/workspace/REGISTO.md", "templates/workspace/.gitignore",
+    "templates/workspace/REGISTO.md", "templates/workspace/gitignore",
     f"{SKILL}/SKILL.md", f"{SKILL}/agents/openai.yaml",
     f"{SKILL}/scripts/bp.py", f"{SKILL}/scripts/model.py", f"{SKILL}/scripts/workbook.py", f"{SKILL}/scripts/pdf.py",
     f"{SKILL}/assets/financial-plan-services.xlsx", f"{SKILL}/assets/financial-plan-industry.xlsx",
@@ -108,6 +108,10 @@ def verify(root: Path = ROOT) -> list[str]:
         if path.is_file() and not SKIPPED.intersection(path.relative_to(root).parts) \
                 and path.suffix.lower() in (".pptx", ".pdf"):
             errors.append(f"Material da sessão ou entregável no pacote: {path.relative_to(root).as_posix()}")
+    for path in root.rglob(".gitignore"):
+        if path.parent != root and not SKIPPED.intersection(path.relative_to(root).parts):
+            errors.append("Ficheiro .gitignore dentro do pacote, que esconde ficheiros do Git: "
+                          + path.relative_to(root).as_posix())
     return errors
 
 

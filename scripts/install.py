@@ -32,12 +32,18 @@ def inside(path: Path, root: Path) -> bool:
         return False
 
 
+# The workspace ignore file is stored without its dot. Kept as ".gitignore" it would
+# apply inside this package and hide the REGISTO.md template from Git.
+RENAMED = {Path("gitignore"): Path(".gitignore")}
+
+
 def source_files() -> dict[Path, bytes]:
     files: dict[Path, bytes] = {}
     workspace = PACKAGE / "templates" / "workspace"
     for source in workspace.rglob("*"):
         if source.is_file():
-            files[source.relative_to(workspace)] = source.read_bytes()
+            relative = source.relative_to(workspace)
+            files[RENAMED.get(relative, relative)] = source.read_bytes()
     for source in (PACKAGE / "skills").rglob("*"):
         if source.is_file() and "__pycache__" not in source.parts and source.suffix != ".pyc":
             files[Path(".agents/skills") / source.relative_to(PACKAGE / "skills")] = source.read_bytes()
