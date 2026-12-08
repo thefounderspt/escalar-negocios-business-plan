@@ -14,6 +14,8 @@ Copia esta mensagem para o agente com acesso a ficheiros que já utilizas (Claud
 Prepara o meu Business Plan 2027 a partir de https://github.com/jpmachado1189/escalar-negocios-business-plan. Lê o SETUP.md, cria o espaço de trabalho local, configura o Coach Business Plan do Escalar Negócios e começa logo a orientar-me, na mesma conversa.
 ```
 
+Funciona num agente que trabalha com ficheiros no teu computador, como o Claude Code (por exemplo, no separador Code da aplicação Claude para computador) ou o Codex. No chat normal do Claude, em claude.ai ou na aplicação em modo de conversa, não funciona: aí o agente não consegue instalar nada nem criar ficheiros.
+
 O agente prepara uma pasta própria e começa por perguntar o nome da empresa e se o negócio é de **Serviços** ou de **Indústria**. Se já tiveres um projeto instalado, retoma os registos existentes. Não precisas de instalar outro agente, criar uma conta ou fornecer uma chave de API a este pacote.
 
 ## O que levas no fim
